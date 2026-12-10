@@ -118,3 +118,8 @@ Salin `.env.example` menjadi `.env` lalu isi sesuai environment yang dituju. Jan
 ## CI/CD
 
 Pipeline berada di `.github/workflows/`. Detail akan ditambahkan setelah pipeline dibuat.
+
+## Test Report
+
+- GitHub Pages: https://USERNAME.github.io/saucedemo-automation/
+- GitLab Pages: <link dari Deploy → Pages>
