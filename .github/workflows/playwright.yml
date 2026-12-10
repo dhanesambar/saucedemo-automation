@@ -35,4 +35,4 @@ jobs:
         env:
           BASE_URL: ${{ vars.BASE_URL }}
           GLOBAL_USER_PASSWORD: ${{ secrets.GLOBAL_USER_PASSWORD }}
-          LOCKED_USER_PASSWORD: ${{ secrets.LOCKED_USER_PASSWORD }}
+          INVALID_USER_PASSWORD: ${{ secrets.INVALID_USER_PASSWORD }}
