@@ -37,8 +37,8 @@ jobs:
         run: npx playwright test
         env:
           BASE_URL: ${{ vars.BASE_URL }}
-          STANDARD_USER_PASSWORD: ${{ secrets.STANDARD_USER_PASSWORD }}
-          LOCKED_USER_PASSWORD: ${{ secrets.LOCKED_USER_PASSWORD }}
+          GLOBAL_USER_PASSWORD: ${{ secrets.GLOBAL_USER_PASSWORD }}
+          INVALID_USER_PASSWORD: ${{ secrets.INVALID_USER_PASSWORD }}
 
       - name: Buat report Allure
         if: ${{ !cancelled() }}
