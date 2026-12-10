@@ -1,0 +1,38 @@
+name: Playwright Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web-automation
+    steps:
+      - name: Ambil kode dari repo
+        uses: actions/checkout@v6
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web-automation/package-lock.json
+
+      - name: Install dependensi
+        run: npm ci
+
+      - name: Install browser Playwright
+        run: npx playwright install --with-deps
+
+      - name: Jalankan test
+        run: npx playwright test
+        env:
+          BASE_URL: ${{ vars.BASE_URL }}
+          GLOBAL_USER_PASSWORD: ${{ secrets.GLOBAL_USER_PASSWORD }}
+          LOCKED_USER_PASSWORD: ${{ secrets.LOCKED_USER_PASSWORD }}
